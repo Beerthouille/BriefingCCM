@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCM Briefing Sheet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <!-- Spécifique Apple iOS -->
+<link rel="apple-touch-icon" href="luxair-icon-192.png">
+
+</head>
+<body>
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+  <h2 data-i18n="menu_title">☰ Menu</h2>
+  <ul>
+    <li><button onclick="showSection('form')" data-i18n="menu_briefing">📄 Fiche Briefing</button></li>
+    <li><button onclick="showSection('legal')" data-i18n="menu_legal">📜 Mentions légales</button></li>
+    <li><button onclick="showSection('about')" data-i18n="menu_about">ℹ️ À propos</button></li>
+  </ul>
+  <div class="dark-toggle">
+    🌙 <span data-i18n="dark_mode">Mode Nuit</span>
+    <label class="switch">
+      <input type="checkbox" id="darkToggle">
+      <span class="slider round"></span>
+    </label>
+  </div>
+  <div class="language-switcher">
+    🌐 <span data-i18n="lang">Langue :</span>
+    <select id="langSwitcher">
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+  </div>
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div id="mainContent">
+  <header>
+    <h1 data-i18n="title">📝 CCM Briefing Sheet</h1>
+  </header>
+
+  <main id="form-section">
+    <section class="groupbox">
+      <h2 data-i18n="general_briefing">📋 Briefing Général</h2>
+      <div class="centered">
+        <button onclick="loadSavedData()" class="secondary" data-i18n="load">📂 Charger dernière fiche</button>
+        <button onclick="clearSavedFiche()" class="secondary" style="margin-left:10px;" data-i18n="delete">🗑 Supprimer la fiche</button>
+      </div>
+
+      <label for="date" data-i18n="date">📅 Date</label>
+      <input type="date" id="date">
+      <label for="numberOfLegs" data-i18n="number_legs">Nombre de Legs</label>
+      <select id="numberOfLegs">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <label for="destination" data-i18n="destination">📍 Destination</label>
+      <select id="destination"></select>
+
+      <div id="destination2-wrapper" style="display:none;">
+        <label for="destination2" data-i18n="destination2">📍 Destination 2 (si 3-4 legs)</label>
+        <select id="destination2"></select>
+      </div>
+
+      <label for="ctot" data-i18n="ctot">🌐 CTOT</label>
+      <input type="text" id="ctot" placeholder="ex : 11:40">
+
+      <label for="acpos" data-i18n="acpos">📍 A/C Position</label>
+      <input type="text" id="acpos" placeholder="ex : V31-V29">
+
+      <label for="acreg" data-i18n="acreg">✈️ A/C Registration</label>
+      <select id="acreg"></select>
+    </section>
+
+    <section class="groupbox">
+      <h2 data-i18n="daily_flights">📂 Vols du jour</h2>
+      <div id="legs-container"></div>
+    </section>
+
+    <div class="centered">
+      <button id="generateBtn" data-i18n="generate">✅ Générer la fiche</button>
+    </div>
+  </main>
+
+  <section id="output" class="groupbox" style="display:none;">
+    <h2 data-i18n="sheet_generated">📋 Fiche Générée</h2>
+    <div id="output-content"></div>
+    <div class="centered">
+      <button onclick="editForm()" class="secondary" data-i18n="edit">📝 Modifier la fiche</button>
+    </div>
+  </section>
+
+  <section id="legal-section" class="groupbox" style="display:none;">
+    <h2 data-i18n="legal">📜 Mentions légales</h2>
+    <p data-i18n="legalDev"></p>
+    <p data-i18n="legalResp"></p>
+    <p data-i18n="legalContact"></p>
+    <p data-i18n="legalStatus"></p>
+    <p data-i18n="legalHost"></p>
+    <hr>
+    <p><strong data-i18n="legalDisclaimerTitle"></strong><br><span data-i18n="legalDisclaimerText"></span></p>
+    <p><strong data-i18n="legalIPTitle"></strong><br><span data-i18n="legalIPText"></span></p>
+    <p><strong data-i18n="legalUseTitle"></strong><br><span data-i18n="legalUseText"></span></p>
+    <hr>
+    <p data-i18n="legalVersion"></p>
+  </section>  
+  <section id="about-section" class="groupbox" style="display:none;">
+    <h2 data-i18n="about">ℹ️ À propos</h2>
+    <p data-i18n="about_content">Application créée avec passion par Nicolas Berthier ✈️<br>Version 1.0</p>
+  </section>
+</div>
+  <!-- TRUCS SPECIALS -->
+  <div id="specialModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModalBtn">&times;</span>
+      <h3>🧑‍🤝‍🧑 Ajouter un Special</h3>
+
+      <label for="specialType">Type :</label>
+      <select id="specialType">
+        <option value="WCHR">WCHR</option>
+        <option value="WCHS">WCHS</option>
+        <option value="WCHC">WCHC</option>
+        <option value="BLND">BLND</option>
+        <option value="INF">INF</option>
+        <option value="CHD">CHD</option>
+        <option value="DEPA">DEPA</option>
+        <option value="DEPU">DEPU</option>
+        <option value="PETC">PETC</option>
+        <option value="AVIH">AVIH</option>
+        <option value="MEALS">MEALS</option>
+      </select>
+
+      <label for="specialCount">Nombre :</label>
+      <input type="number" id="specialCount" min="1" value="1">
+
+      <div id="mealTypeWrapper" style="display:none;">
+        <label for="mealType">Type de repas :</label>
+        <select id="mealType">
+          <option value="VGML">VGML</option>
+          <option value="CHML">CHML</option>
+          <option value="LXML">GHML</option>
+          <option value="XXML">BBML</option>
+        </select>
+      </div>
+
+      <div id="seatPickersContainer"></div>
+
+      <div class="centered">
+        <button id="saveSpecial">➕ Ajouter ce Special</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="AircraftData.js"></script>
+  <script src="airportData.js"></script>
+  <script src="script.js"></script>
+  <!-- FICHE PDF VIEWER -->
+<div id="pdfModal" class="modal">
+  <div class="modal-content pdf-modal">
+    <span class="close" id="closePdfModal">&times;</span>
+    <iframe id="pdfFrame" src="" width="100%" height="600px" style="border:none;"></iframe>
+  </div>
+</div>
+<script>
+  let translations = {};
+
+  async function loadLang(lang) {
+    const response = await fetch("lang.json");
+    translations = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    localStorage.setItem("lang", lang);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const savedLang = localStorage.getItem("lang") || "fr";
+    document.getElementById("langSwitcher").value = savedLang;
+    loadLang(savedLang);
+  });
+
+  document.getElementById("langSwitcher").addEventListener("change", (e) => {
+    loadLang(e.target.value);
+  });
+</script>
+</body>
+</html>
