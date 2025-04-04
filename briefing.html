@@ -8,118 +8,82 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/Icons/icons-512.png" />
   <link rel="apple-touch-icon" href="/Icons/icons-192.png" />
   <meta name="theme-color" content="#1a1a1a" />
-  <title>Briefing</title>
-  <style>
-    :root {
-      --primary: #007bff;
-      --bg: #1a1a1a;
-      --text: #ffffff;
-      --muted: #a0a0a0;
-      --border: #333333;
-      --radius: 10px;
-      --shadow: 0 4px 12px rgba(0,0,0,0.3);
-      --font: "Segoe UI", sans-serif;
-      --card-bg: #242424;
-      --input-bg: #2a2a2a;
-      --hover-bg: #2f2f2f;
-      --error: #ff4444;
-      --success: #00cc88;
-    }
-
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 2rem;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      flex: 1;
-    }
-
-    .footer {
-      margin-top: auto;
-      padding: 3rem 0;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      width: 100%;
-    }
-
-    .footer-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .footer-subtitle {
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .footer-copyright {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .social-link {
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-
-    .social-link:hover {
-      color: var(--text);
-      transform: translateY(-2px);
-    }
-
-    .back-button {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: var(--radius);
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.2s ease;
-      text-decoration: none;
-    }
-
-    .back-button:hover {
-      background: #0056b3;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding: 1rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/index-ea452350.css">
+  <title>Briefing</title>  
 </head>
 <body>
+  <header class="header"> 
+    <nav>
+      <button class="headerbutton1" id="howToUseModal">How to use</button>
+      <button class="headerbutton2" onclick="window.open('https://lxcrewdoc.luxair.lu/CrewDoc_Web/','_blank');">CrewDoc</button>
+      <button class="headerbutton3" onclick="window.open('assets/CSB.pdf', '_blank');">Safety Briefing</button>
+    </nav>
+   </header>
+   <div id="howToUse" class="ModalUse">
+    <div class="modal-content-use">
+      <span id="closeModal" class="close">&times;</span>
+      <h1 style="color: #003366; text-align: center;">✈️ Welcome to the Briefing Sheet Application!</h1>
+        
+          <p>This tool is designed to build our pre-flight preparation process, making it faster, easier, and more reliable. Please take a moment to read through the instructions below to get the most out of it.</p>
+        
+          <hr style="margin: 20px 0;">
+        
+          <h2 style="color: #205d99;">🌐 Navigation & Access to Resources</h2>
+          <p>While using the application, you'll notice action buttons in the header:</p>
+          <ul>
+            <li><strong>CrewDoc Access:</strong> Instantly open our official CrewDoc portal to review any operational updates, procedures, or memos.</li>
+            <li><strong>Cabin Safety Briefing (CSB):</strong> Open the latest Cabin Safety Briefing briefing to outsmart the purser thinking you're playing on the tablet</li>
+          </ul>
+          <p style="background-color: #000000; padding: 10px; border-radius: 5px;"><em>Note: These buttons are external links for your convenience and do not affect your work within the Briefing Sheet app itself.</em></p>
+        
+          <h2 style="color: #205d99;">📝 Creating Your Briefing Sheet</h2>
+          <ol>
+            <li><strong>Complete the briefing fields carefully:</strong> The input fields follow the logical flow of the paper version you’re already familiar with.</li>
+            <li><strong>Leg Count Accuracy:</strong> Ensure you input the correct number of legs for your flight. The application relies on this data to structure your briefing properly.</li>
+            <li><strong>Generate Your Briefing:</strong> Once all required information is entered, click the <strong>"Generate Sheet"</strong> button. Your briefing sheet will be compiled and displayed, ready for review or printing.</li>
+          </ol>
+        
+          <h2 style="color: #205d99;">✏️ Modifying an Existing Briefing</h2>
+          <ol>
+            <li>Click the <strong>"Modify Sheet"</strong> button to return to the editable form.</li>
+            <li>Make your updates as needed — you can change any field freely.</li>
+            <li>Click <strong>"Generate Briefing"</strong> again to apply the updates and regenerate your briefing sheet instantly.</li>
+          </ol>
+          <p>Your modifications will be immediately reflected in the new version.</p>
+        
+          <h2 style="color: #205d99;">✅ Tips for Efficient Use</h2>
+          <ul>
+            <li><strong>Double-check critical entries</strong> such as flight numbers, crew information, and timing.</li>
+            <li><strong>Use the quick-access buttons</strong> to stay up to date with operational documents without leaving your workflow.</li>
+            <li><strong>Treat this application as your personal assistant:</strong> it's here to help you avoid manual errors and save time.</li>
+          </ul>
+        
+          <h2 style="color: #205d99;">💬 Feedback & Support</h2>
+          <p>Your input is invaluable! If you encounter any issues, spot potential improvements, or simply want to share feedback:</p>
+          <ul>
+            <li>Contact me using the email icon at the bottom on the website, or on Instagram.</li>
+            <li>Or catch me in the crew room for a quick chat.</li>
+          </ul>
+          <p>Continuous improvement is my goal, and your feedbacks helps make this tool even better for everyone.</p>
+        
+          <hr style="margin: 20px 0;">
+        
+          <h2 style="text-align: center; color: #205d99;">🚀 Thank you for using the Briefing Sheet Website!</h2>
+          <p style="text-align: center;">Wishing you safe flights and smooth operations ahead.</p>     
+    </div>
+  </div>
   <div id="content" class="container"></div>
-
   <footer class="footer">
-    <div class="footer-title">🛫 Fiche Briefing – V1.01</div>
-    <div class="footer-subtitle">Créé par Berthier Nicolas pour Luxair</div>
-    <div class="footer-copyright">© <script>document.write(new Date().getFullYear())</script> Tous droits réservés</div>
+    <div class="footer-title">
+      🛫 Briefing Sheet – 
+      <span class="tooltip">
+        V1.1
+        <span class="tooltiptext">Full translation of the website in English, Deep rework of the JavaScript Logic and added 3 header button that are quite useful.</span>
+      </span>
+      April 2025
+    </div>
+    <div class="footer-subtitle">Made by Berthier Nicolas for Luxair</div>
+    <div class="footer-copyright">© <script>document.write(new Date().getFullYear())</script> All rights reserved</div>
     <div class="social-links">
       <a href="https://www.instagram.com/beerthouille/" target="_blank" rel="noopener noreferrer" class="social-link">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -130,16 +94,38 @@
       <a href="https://www.linkedin.com/in/nicolas-berthier" target="_blank" rel="noopener noreferrer" class="social-link">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
       </a>
-      <a href="mailto:nicolas.berthier@luxairgroup.lu" target="_blank" rel="noopener noreferrer" class="social-link">
+      <a href="mailto:contact@berthiernicolas.fr" target="_blank" rel="noopener noreferrer" class="social-link">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       </a>
     </div>
   </footer>
 
-  <a href="/" class="back-button">✏️ Modifier la fiche</a>
+  <a href="/" class="back-button">✏️ Modify sheet</a>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // Récupère les éléments
+    const modal = document.getElementById('howToUse');
+    modal.style.display='none';
+    const btn = document.getElementById('howToUseModal');
+    const closeModal = document.getElementById('closeModal');
+  
+    // Affiche le modal lorsque le bouton est cliqué
+    btn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+  
+    // Ferme le modal lorsque l'utilisateur clique sur le "X"
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+  
+    // Ferme le modal si l'utilisateur clique en dehors du contenu du modal
+    window.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
       const briefingHtml = localStorage.getItem('currentBriefing');
       if (briefingHtml) {
         document.getElementById('content').innerHTML = briefingHtml;
